@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Assistant Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="navbar-container">
+                <div class="navbar-left">
+                    <div class="logo-wrapper">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <div class="header-content">
+                            <h1>Developer Assistant</h1>
+                            <p class="subtitle">AI-powered technical support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="theme-selector">
+                        <button type="button" class="theme-button" id="theme-button" title="Change Theme">
+                            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                        </button>
+                        <div class="theme-menu" id="theme-menu">
+                            <div class="theme-item active" data-theme="ocean">
+                                <span class="theme-color" style="background: linear-gradient(135deg, #23b5d3, #3cc5e6);"></span>
+                                <span>Ocean Blue</span>
+                            </div>
+                            <div class="theme-item" data-theme="forest">
+                                <span class="theme-color" style="background: linear-gradient(135deg, #10b981, #34d399);"></span>
+                                <span>Forest Green</span>
+                            </div>
+                            <div class="theme-item" data-theme="purple">
+                                <span class="theme-color" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);"></span>
+                                <span>Purple Dream</span>
+                            </div>
+                            <div class="theme-item" data-theme="amber">
+                                <span class="theme-color" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"></span>
+                                <span>Warm Amber</span>
+                            </div>
+                            <div class="theme-item" data-theme="slate">
+                                <span class="theme-color" style="background: linear-gradient(135deg, #64748b, #94a3b8);"></span>
+                                <span>Slate Gray</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mode-selector">
+                        <label for="mode-select" class="mode-label">
+                            <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"></path>
+                            </svg>
+                            <span>Mode</span>
+                        </label>
+                        <div class="custom-dropdown">
+                            <select id="mode-select" class="mode-select">
+                                <option value="default" selected>Default</option>
+                                <option value="architect">Architect</option>
+                                <option value="cloud_engineer">Cloud Engineer</option>
+                                <option value="devops_engineer">DevOps Engineer</option>
+                                <option value="data_engineer">Data Engineer</option>
+                                <option value="security_engineer">Security Engineer</option>
+                                <option value="ai_assistant">AI Assistant</option>
+                                <option value="developer">Developer</option>
+                            </select>
+                            <button type="button" class="dropdown-button" id="dropdown-button">
+                                <span class="dropdown-text">Default</span>
+                                <span class="dropdown-arrow">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M6 9l6 6 6-6" />
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="dropdown-menu" id="dropdown-menu">
+                                <div class="dropdown-item selected" data-value="default">
+                                    <span class="dropdown-item-icon">⚙️</span>
+                                    <span>Default</span>
+                                </div>
+                                <div class="dropdown-item" data-value="architect">
+                                    <span class="dropdown-item-icon">🏗️</span>
+                                    <span>Architect</span>
+                                </div>
+                                <div class="dropdown-item" data-value="cloud_engineer">
+                                    <span class="dropdown-item-icon">☁️</span>
+                                    <span>Cloud Engineer</span>
+                                </div>
+                                <div class="dropdown-item" data-value="devops_engineer">
+                                    <span class="dropdown-item-icon">🔄</span>
+                                    <span>DevOps Engineer</span>
+                                </div>
+                                <div class="dropdown-item" data-value="data_engineer">
+                                    <span class="dropdown-item-icon">📊</span>
+                                    <span>Data Engineer</span>
+                                </div>
+                                <div class="dropdown-item" data-value="security_engineer">
+                                    <span class="dropdown-item-icon">🔒</span>
+                                    <span>Security Engineer</span>
+                                </div>
+                                <div class="dropdown-item" data-value="ai_assistant">
+                                    <span class="dropdown-item-icon">🤖</span>
+                                    <span>AI Assistant</span>
+                                </div>
+                                <div class="dropdown-item" data-value="developer">
+                                    <span class="dropdown-item-icon">💻</span>
+                                    <span>Developer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="welcome-message">
+                    <div class="welcome-icon">💻</div>
+                    <h2>Welcome to Developer Assistant</h2>
+                    <p>Ask me about:</p>
+                    <ul>
+                        <li>Software Architecture & System Design</li>
+                        <li>Cloud Computing & Infrastructure</li>
+                        <li>DevOps & CI/CD Pipelines</li>
+                        <li>Data Engineering & Data Pipelines</li>
+                        <li>Security Engineering & Cybersecurity</li>
+                        <li>AI/ML Development & Implementation</li>
+                        <li>Code Debugging & Technical Troubleshooting</li>
+                    </ul>
+                    <p class="example-query">Try: "Why is my Docker container restarting repeatedly?"</p>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="message-input" class="message-input"
+                        placeholder="Ask a technical question or paste an error message..." rows="1"></textarea>
+                    <button type="submit" id="send-button" class="send-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+                <div class="input-footer">
+                    <span class="status" id="status-text">Ready</span>
+                    <button id="clear-button" class="clear-button">Clear Chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>
